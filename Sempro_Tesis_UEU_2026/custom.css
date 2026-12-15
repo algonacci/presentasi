@@ -1,0 +1,99 @@
+/*-- scss:defaults --*/
+
+/*-- scss:rules --*/
+/* Import Latin Modern fonts (actual LaTeX fonts) */
+@import url('https://cdn.jsdelivr.net/gh/dreampulse/computer-modern-web-font@master/fonts.css');
+
+/* Set Computer Modern as main font family */
+.reveal {
+    font-family: "Computer Modern Serif", serif;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+    font-family: "Computer Modern Serif", serif;
+    font-weight: bold;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.reveal p {
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+.reveal code {
+    font-family: "Computer Modern Typewriter", monospace;
+    letter-spacing: -0.05em;
+}
+
+.reveal pre code {
+    font-family: "Computer Modern Typewriter", monospace;
+    line-height: 1.2;
+    letter-spacing: -0.05em;
+}
+
+/* PlantUML specific styling */
+#fig-plantuml img {
+    image-rendering: crisp-edges;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background: white;
+    padding: 10px;
+    transition: transform 0.3s ease;
+}
+
+#fig-plantuml img:hover {
+    transform: scale(1.02);
+}
+
+/* UEU logo is wide (≈3:1), so cap it by height rather than width */
+.reveal .slide-logo {
+    max-height: 58px !important;
+    width: auto !important;
+    max-width: none !important;
+}
+
+/* The logo's "Arizona State University" line is black, which disappears on the
+   dark closing slide — sit it on a white plate there instead of swapping files */
+.reveal.has-dark-background .slide-logo {
+    background: #fff;
+    padding: 5px 8px;
+    border-radius: 6px;
+    box-sizing: content-box;
+}
+
+/* Compact tables so dense comparison slides fit on one screen */
+.reveal table th,
+.reveal table td {
+    padding: 0.16em 0.35em;
+    line-height: 1.15;
+}
+
+/* Title slide: full thesis title is long, keep it inside one screen */
+.reveal #title-slide .title {
+    font-size: 1.55em;
+    line-height: 1.15;
+    margin-bottom: 0.4em;
+}
+
+.reveal #title-slide .subtitle {
+    font-size: 0.95em;
+    line-height: 1.25;
+}
+
+/* References slide: 2-column layout agar 12+ referensi muat */
+.reveal #refs {
+    font-size: 0.48em;
+    line-height: 1.3;
+    columns: 2;
+    column-gap: 1.5em;
+    text-align: left;
+}

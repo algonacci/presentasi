@@ -1,0 +1,235 @@
+---
+title: "Perancangan dan Implementasi Sistem Pelacakan Aset Berbasis 4G LTE dan GPS"
+subtitle: "untuk Manajemen Kursi Roda pada Lingkungan Semi-Terbatas"
+author: "20240804052 - Eric Julianto"
+institute: "Magister Ilmu Komputer · Universitas Esa Unggul"
+bibliography: references.bib
+suppress-bibliography: false
+format:
+    revealjs:
+        theme: white
+        css: custom.css
+        slide-number: c/t
+        chalkboard:
+            buttons: true
+            theme: whiteboard
+        transition: slide
+        background-transition: fade
+        preview-links: auto
+        logo: "logo-ueu.png"
+        footer: "Seminar Proposal Tesis · Magister Ilmu Komputer · Universitas Esa Unggul"
+        width: 1280
+        height: 720
+        margin: 0.1
+        fig-responsive: true
+        highlight-style: github
+        html-math-method: katex
+---
+
+## Agenda
+
+1. Masalah operasional dan posisi penelitian
+2. Rancangan prototipe dan platform pelacakan
+3. Desain eksperimen dan kriteria evaluasi
+
+## Latar Belakang {.smaller}
+
+Jarak tempuh yang panjang pada ruang publik berskala luas menimbulkan
+**kelelahan fisik**, terutama bagi lansia, penyandang disabilitas, dan
+pengunjung yang kurang fit.
+
+- Tingkat kelelahan (*fatigue*) terbukti menjadi faktor signifikan pada
+  kerumunan besar, mis. jemaah Haji/Umrah [@alshaery2022realtime].
+- Solusi umum: menyediakan **kursi roda secara sewa (rental)** — pengunjung
+  hemat tenaga tanpa harus memiliki unit sendiri.
+
+::: {.callout-note}
+### Konteks lingkungan semi-terbatas
+Rumah sakit [@mun2007active] · Kampus [@delnevo2018almawhere] · Bandara
+[@kostic2025airport] · Kawasan ibadah/wisata [@alhameed2023rapid] · Kawasan
+perkantoran (CBD)
+:::
+
+## Masalah pada Bisnis Rental {.smaller}
+
+Ketika kursi roda menjadi **aset yang disewakan berulang**, persoalan operator
+berbeda dari merawat satu unit untuk satu pengguna tetap.
+
+:::: {.columns}
+::: {.column width="50%"}
+**Kebutuhan operator**
+
+- Posisi valid terakhir, waktu fix, dan status koneksi tiap unit
+- Kepastian unit kembali tepat waktu
+- Pencegahan kehilangan unit
+- Data pemakaian untuk keputusan armada
+:::
+::: {.column width="50%"}
+**Kondisi tanpa sistem pelacakan**
+
+- Pencatatan manual, rawan kesalahan
+- Tidak ada visibilitas posisi aset
+- Sulit menentukan jumlah armada ideal
+- Risiko unit tidak kembali
+:::
+::::
+
+> Tanpa pelacakan, operator kehilangan **visibilitas** — fondasi seluruh proses
+> bisnis rental di atasnya.
+
+## Posisi & Celah Penelitian {.smaller}
+
+| Klaster | Fokus | Celah |
+|---|---|---|
+| Kendali kursi roda pintar [@utaminingrum2016fast; @palebangan2022guided] | Kendali gerak: kepala, mata, suara | Tak membahas **lokasi/status** saat disewakan |
+| Pelacakan aset RS [@mun2007active; @jiang2010uwbgps] | RFID/UWB/BLE untuk aset medis | Operasional **internal**, bukan bisnis sewa |
+| Rental armada IoT [@sathappan2025smartlock; @awelewa2024security] | Pelacakan & kunci pintar sewa sepeda | Belum pada objek **kursi roda** |
+| **Penelitian ini** | Pelacakan **kursi roda rental** via GPS + 4G LTE | — |
+
+Penelusuran yang dilakukan menunjukkan ruang untuk evaluasi komparatif
+terkendali pada pelacakan kursi roda rental di lingkungan semi-terbatas.
+
+## Pertanyaan Penelitian {.smaller}
+
+| | Pertanyaan |
+|---|---|
+| RQ1 | Bagaimana merancang pelacak hemat energi dengan FSM adaptif dan *heartbeat*? |
+| RQ2 | Bagaimana kinerja alat usulan dibanding baseline pada beban kerja yang sama? |
+| RQ3 | Berapa kontribusi kebijakan adaptif pada perangkat keras yang sama? |
+| RQ4 | Berapa tambahan energi, latensi, dan byte saat memakai TLS? |
+| RQ5 | Bagaimana integrasi telemetri, rental, QRIS, dashboard, dan audit diuji? |
+| RQ6 | Sejauh mana kontrol keamanan memenuhi kasus uji yang dirancang? |
+
+## Mengapa GPS + 4G LTE? {.smaller}
+
+Lingkungan semi-terbatas mencakup **peralihan** kondisi luar dan dalam ruangan
+secara bergantian.
+
+:::: {.columns}
+::: {.column width="50%"}
+**Keterbatasan tiap pendekatan**
+
+- **GPS** — andal di *outdoor*, tetapi bergantung *line-of-sight* ke satelit
+  sehingga melemah di dalam bangunan [@bakhru2005seamless]
+- **WiFi / BLE** — akurat di *indoor*, tetapi menuntut pemasangan
+  *access point*/*beacon* di **setiap lokasi** [@kerdjidj2024indoorloc]
+:::
+::: {.column width="50%"}
+**Alasan pemilihan 4G LTE**
+
+- Sinyal seluler relatif **menembus dinding** bangunan
+- **Tanpa infrastruktur tambahan** di tiap lokasi operasional
+- Kualitas sinyal dicatat untuk kondisi luar ruang, dalam ruang, dan transisi
+- Modul GNSS **terintegrasi** dalam satu modem
+:::
+::::
+
+## Arsitektur Sistem {.smaller}
+
+![Kedua prototipe memakai satu jalur penerimaan dan penyimpanan.](./images/arsitektur-sistem.png){fig-align="center" height="435px"}
+
+## Prototipe Baseline dan Usulan {.smaller}
+
+| Komponen | Baseline | Usulan |
+|---|---|---|
+| Mikrokontroler | ESP32-S3 N16R8 | ESP32-C3 Super Mini |
+| Modem dan GNSS | SIM7670G · LTE Cat 1 | SIM7600CE-T · LTE Cat 4 |
+| Sensor gerak | MPU6050 | LIS2DH |
+| Baterai | Li-ion 18650 | LiFePO4 |
+| Pelaporan | Interval tetap | FSM adaptif dan *heartbeat* |
+
+Kedua alat memakai Telkomsel, MQTTS, dan backend yang sama. Perbandingan
+utama mengukur perbedaan tingkat sistem. Ablasi pada alat usulan mengukur
+kontribusi kebijakan firmware.
+
+## Perangkat Lunak & Platform {.smaller}
+
+| Lapisan | Teknologi | Peran |
+|---|---|---|
+| Backend | Go · Omniflow-Core | Aplikasi, autentikasi, izin dan komponen UI |
+| Lokasi | Omniflow-Kit · *organization* | Data lokasi operasional dan pengujian |
+| Komunikasi alat | MQTTS · RabbitMQ | Jalur telemetri yang sama bagi kedua alat |
+| Penyimpanan | PostgreSQL | Riwayat telemetri, blok uji, dan audit |
+| Dashboard | Templ · HTMX | Posisi terakhir, konektivitas, riwayat, ekspor CSV |
+
+Implementasi awal berfokus pada telemetri dan dashboard. Rental dan QRIS
+ditambahkan pada tahap lanjutan untuk evaluasi fungsional.
+
+## Metode & Skenario Pengujian {.smaller}
+
+**Lokasi** — Rumah Susun Penjaringan, Jakarta Utara, dengan area luar ruang,
+dalam ruang, dan transisi.
+
+:::: {.columns}
+::: {.column width="50%"}
+**Blok uji berpasangan**
+
+- Kedua alat menjalani rute, slot waktu, dan pola gerak yang sama.
+- Acak urutan alat dan tukar posisi antena.
+- Agregasikan pembacaan GNSS per blok. Jumlah blok ditetapkan dari pilot.
+:::
+::: {.column width="50%"}
+**Penentuan *ground truth***
+
+1. Penandaan titik pada **citra satelit** (penanda permanen di lapangan)
+2. Validasi silang dengan **GPS *smartphone*** mode akurasi tinggi, dirata-rata
+
+*Keterbatasan:* bukan alat *survey-grade* — GPS diferensial/RTK di luar
+jangkauan penelitian ini.
+:::
+::::
+
+## Metrik dan Sumber Data {.smaller}
+
+:::: {.columns}
+::: {.column width="50%"}
+**Variabel yang diukur**
+
+- Energi sisi baterai (Wh) dan estimasi umur baterai
+- Galat horizontal, TTFF, latensi, dan *delivery rate*
+- Jumlah pesan, usia fix (*staleness*), dan gerak terlewat
+:::
+::: {.column width="50%"}
+**Sumber data**
+
+- Logger daya dan titik rujukan posisi
+- Log alat, broker, dan penyimpanan yang dikorelasikan lewat ID pesan
+- Ekspor telemetri berdasarkan blok uji dan varian
+:::
+::::
+
+## Hipotesis dan Rencana Analisis {.smaller}
+
+| | Hipotesis yang diuji |
+|---|---|
+| H1 | Usulan memakai energi lebih rendah per satuan waktu dan estimasi umur baterainya lebih panjang. |
+| H2 | FSM adaptif mengurangi energi dan pesan dibanding interval tetap, dengan usia fix dan gerak terlewat dalam ambang. |
+| H3 | Akurasi dan *delivery rate* usulan memenuhi ambang perbandingan dengan baseline. |
+| H4 | Tambahan energi, latensi, dan byte akibat TLS berada dalam ambang keberterimaan. |
+
+Ablasi membandingkan interval tetap, pemicu gerak statis, dan FSM adaptif.
+Analisis berpasangan melaporkan selisih, interval kepercayaan, dan ukuran efek.
+Pilot digunakan untuk menetapkan ambang dan jumlah blok.
+
+## Evaluasi Fungsional {.smaller}
+
+| Kriteria | Bukti yang dikumpulkan |
+|---|---|
+| K1 | Kelulusan skenario rental dan pembayaran |
+| K2 | Jumlah pelanggaran aturan konsistensi sewa dan pembayaran |
+| K3 | Kelengkapan entri audit dan konsistensi urutan waktu |
+| K4 | Kelulusan kasus uji kontrol keamanan pada konfigurasi yang diuji |
+| K5 | Waktu dari penerimaan backend sampai pembaruan dashboard tampil |
+
+## Referensi {.smaller}
+
+::: {#refs}
+:::
+
+## Terima Kasih — Sesi Tanya Jawab {background-color="#2c3e50"}
+
+**Eric Julianto — 20240804052**
+
+Magister Ilmu Komputer, Universitas Esa Unggul
+
+Pembimbing: Prof. Dr. Vitri Tundjungsari, S.T., M.Sc., M.M.
