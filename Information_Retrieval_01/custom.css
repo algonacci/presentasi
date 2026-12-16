@@ -1,0 +1,324 @@
+@font-face {
+  font-family: "Computer Modern Serif";
+  src: url("fonts/cmunrm.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Computer Modern Serif";
+  src: url("fonts/cmunbx.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Computer Modern Serif";
+  src: url("fonts/cmunti.woff") format("woff");
+  font-style: italic;
+  font-display: swap;
+}
+
+.reveal {
+  --r-main-font: "Computer Modern Serif", Georgia, serif;
+  --r-heading-font: var(--r-main-font);
+  --r-main-color: #172129;
+  --r-heading-color: #18324a;
+  --r-heading-font-weight: 700;
+  --r-link-color: #124d73;
+  --r-link-color-hover: #0b314b;
+  --r-selection-background-color: #d1e2ed;
+  --r-selection-color: #142331;
+  font-family: var(--r-main-font);
+}
+
+.reveal .slides section {
+  text-align: left;
+  line-height: 1.3;
+}
+
+.reveal .slides section:is(#title-slide, .tanya) {
+  text-align: center;
+}
+
+.reveal #title-slide .title {
+  font-size: 2.1em;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+.reveal #title-slide .subtitle {
+  margin: 0.55em 0 1.6em;
+  font-size: 1.1em;
+}
+
+.reveal #title-slide .quarto-title-author-name {
+  font-size: 0.8em;
+}
+
+.reveal .slides section h2 {
+  color: var(--r-heading-color);
+  font-size: 1.34em;
+  line-height: 1.1;
+  margin: 0 0 0.6em;
+  letter-spacing: -0.025em;
+}
+
+.reveal .slides section p {
+  line-height: 1.28;
+  margin: 0.54em 0;
+}
+
+.reveal .slides section .kueri p {
+  color: var(--r-heading-color);
+  margin: 0.42em 0;
+  font-size: 1.32em;
+  line-height: 1.22;
+  font-style: italic;
+}
+
+.reveal .slides section.tanya {
+  --r-heading-color: #fff;
+  color: #fff;
+}
+
+.reveal .slides section.tanya .kueri p {
+  margin: 0.75em 0;
+  font-size: 1.72em;
+}
+
+.reveal .slides section.tanya p {
+  max-width: 24em;
+  margin-inline: auto;
+}
+
+.reveal .slides section .catatan {
+  font-size: 0.8em;
+  color: #374f61;
+  margin-top: 1.1em;
+}
+
+.reveal .slides section .rumus {
+  font-size: 0.93em;
+  margin-block: 0.8em;
+}
+
+.reveal .slides section .columns {
+  gap: 1.7em;
+  align-items: flex-start;
+}
+
+.reveal .slides section .column {
+  flex: 1 1 0;
+}
+
+.reveal .slides section .column > :first-child {
+  margin-top: 0;
+}
+
+.reveal .slides section table {
+  display: table;
+  width: 100%;
+  font-size: 0.84em;
+  line-height: 1.18;
+  margin: 0.66em 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.reveal .slides section table col {
+  width: auto !important;
+}
+
+.reveal .slides section table th:first-child {
+  text-align: left;
+}
+
+.reveal .slides section:is(#pilih, #token) :is(th, td):first-child {
+  width: 9%;
+}
+
+.reveal .slides section:is(#pilih, #token) :is(th, td):nth-child(2) {
+  width: 43%;
+}
+
+.reveal .slides section:is(#panjang, #tanpa-summer) :is(th, td):first-child {
+  white-space: nowrap;
+}
+
+.reveal .slides section:is(#hasil-bm25, #dua-ranking) tbody tr:nth-child(3) td {
+  border-bottom: 2px dashed #374f61;
+}
+
+.reveal .slides section table :is(th, td) {
+  padding: 0.23em 0.38em;
+  border-bottom: 1px solid #bdc9d1;
+  vertical-align: middle;
+}
+
+.reveal .slides section table th {
+  color: #18324a;
+  border-bottom: 2px solid #18324a;
+}
+
+.reveal .slides section table :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.reveal .slides section table :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.reveal .slides section table tr:last-child td {
+  border-bottom-color: transparent;
+}
+
+.reveal .slides section table strong {
+  color: #133e5b;
+  font-weight: 700;
+}
+
+.reveal .slides section pre {
+  width: 100%;
+  font-size: 1em;
+  margin: 0.72em 0;
+  box-shadow: none;
+}
+
+.reveal .slides section pre code {
+  font-size: 0.78em;
+  line-height: 1.35;
+  padding: 0.5em 0.7em;
+  background: #f2f5f7;
+}
+
+.reveal .slides section :not(pre) > code {
+  font-size: 0.79em;
+  color: #18324a;
+  background: transparent;
+}
+
+.reveal .slides section ol {
+  margin: 0.45em 0 0.65em 1.1em;
+  line-height: 1.34;
+}
+
+.reveal .slides section ol li {
+  margin-bottom: 0.42em;
+}
+
+.reveal .slides a {
+  text-decoration: underline;
+  text-underline-offset: 0.13em;
+  cursor: pointer;
+}
+
+.reveal .slides a:hover {
+  text-decoration-thickness: 0.09em;
+}
+
+.reveal .slides a:active {
+  background: #d1e2ed;
+}
+
+.reveal .controls button.enabled {
+  opacity: 1;
+  cursor: pointer;
+  color: #124d73;
+}
+
+.reveal .controls[data-controls-layout="edges"] button:is(.navigate-left, .navigate-right) {
+  padding: 4px;
+  margin-top: calc(-1.8em - 4px);
+}
+
+.reveal.has-dark-background .controls button.enabled {
+  color: #fff;
+}
+
+.reveal .slides a:focus-visible,
+.reveal .controls button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 5px;
+}
+
+.reveal .slide-number {
+  background: transparent;
+  color: #374f61;
+  font: 20px "Computer Modern Serif", Georgia, serif;
+}
+
+.reveal.has-dark-background .slide-number {
+  color: #fff;
+}
+
+.reveal .progress {
+  color: #18324a;
+}
+
+@media screen and (max-width: 768px) and (orientation: portrait) {
+  .reveal-scroll .reveal .slides .scroll-page-content > section {
+    width: 90vw !important;
+    height: auto;
+    max-height: 94dvh;
+    overflow-y: auto;
+    transform: translate(-50%, -50%) !important;
+    font-size: clamp(17px, min(5.2vw, 2.65dvh), 28px);
+    padding: 0.4em 0;
+    box-sizing: border-box;
+  }
+
+  .reveal-scroll .reveal .slides section h2 {
+    text-wrap: balance;
+  }
+
+  .reveal-scroll .reveal .slides section.tanya .kueri p {
+    font-size: 1.47em;
+  }
+
+  .reveal-scroll .reveal .slides section .columns {
+    display: block;
+  }
+
+  .reveal-scroll .reveal .slides section .column {
+    width: auto !important;
+  }
+
+  .reveal-scroll .reveal .slides section .column + .column {
+    margin-top: 1em;
+  }
+
+  .reveal-scroll .reveal .slides section table {
+    font-size: 0.84em;
+    line-height: 1.15;
+  }
+
+  .reveal-scroll .reveal .slides section table :is(td, th) {
+    padding: 0.32em 0.23em;
+    white-space: normal !important;
+  }
+
+  .reveal-scroll .reveal .slides #katalog table :is(td, th) {
+    padding-block: 0.24em;
+  }
+
+  .reveal-scroll .reveal .slides section :is(pre, pre code, pre code span) {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .reveal-scroll .reveal .slides #hitung .rumus {
+    font-size: min(0.9em, 4.2vw);
+  }
+
+  .reveal-scroll .reveal .slides section p > a {
+    display: inline-block;
+    line-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal .controls button,
+  .reveal .progress span {
+    transition: none;
+  }
+}
