@@ -32,10 +32,11 @@ format:
         <link rel="icon" href="data:,">
         <link rel="alternate" id="notebook" href="latihan.ipynb" type="application/x-ipynb+json">
     include-after-body:
-      text: |
-        <script>
-          document.querySelector('#katalog a[download]').href = document.getElementById('notebook').href
-        </script>
+      - file: colab-cue.html
+      - text: |
+          <script>
+            document.querySelector('#colab a[download]').href = document.getElementById('notebook').href
+          </script>
     preview-links: false
     html-math-method: mathml
     highlight-style: github
@@ -44,6 +45,43 @@ format:
     code-overflow: wrap
     incremental: false
 ---
+
+## Persiapan di Colab {#colab}
+
+:::: {.columns}
+::: {.column width="35%"}
+
+![](qr-colab.png){.nostretch width=350 fig-alt="Pindai kode QR untuk membuka notebook retrieval di Google Colab."}
+
+:::
+::: {.column width="65%"}
+
+[Buka notebook di Colab](https://colab.research.google.com/github/algonacci/presentasi/blob/0ecb7ec81f7b1c38035bfdc362eed6b9aa97ae5a/Information_Retrieval_01/latihan.ipynb){.tautan-colab target="_blank" rel="noopener"}
+
+1. Klik tautan atau pindai QR.
+2. Pilih **Copy to Drive**.
+3. Jalankan dua sel di **§0** dengan **Shift + Enter**.
+
+:::
+::::
+
+Tiap bagian berisi **5 menit teori** dan **5 menit praktik**. Ikuti penanda kuning untuk menemukan bagian yang sama di Colab.
+
+::: {.catatan}
+Untuk salinan lokal, [unduh notebook](latihan.ipynb){download="latihan.ipynb"} dan buka lewat *File → Upload notebook*.
+:::
+
+::: {.notes}
+**Panduan**
+
+- Sisihkan 5 menit untuk masuk ke akun Google, membuat salinan, memasang pustaka, dan menampilkan katalog. Tujuh bagian berikutnya masing-masing 10 menit, jadi sesi ini 75 menit.
+- Saat penanda kuning muncul, gunakan daftar isi di tab Colab yang sama. Minta peserta menebak sebelum menjalankan sel. Seluruh penjelasan dan praktik bisa diikuti langsung di Colab.
+- Tujuan akhir sesi ini adalah membuat dua peringkat untuk katalog yang sama, memeriksa tiga hasil teratas, dan menjelaskan satu kesalahan pencarian.
+
+**Sumber**
+
+- Notebook latihan, §0 Persiapan di Colab.
+:::
 
 ## Gaun mana yang kamu pilih? {#pilih}
 
@@ -65,9 +103,9 @@ Produk mana yang langsung kamu coret? Apa alasannya?
 ::: {.notes}
 **Panduan**
 
-- Mulai dari pilihan pembeli. Tutup dulu notebook agar urutan mesin belum terlihat.
+- Minta peserta melihat katalog di §0 dan memilih satu ID sebelum menjalankan pencarian.
 - Minta alasan sebelum memberi nama algoritma. D01 memenuhi kebutuhan. D02 dan D11 salah jenis produk. Bahan D03 berbeda.
-- Untuk sesi 75 menit, sisihkan 10 menit untuk memilih produk dan mengenalkan tugasnya, 20 menit untuk BM25, 20 menit untuk SBERT, 15 menit untuk eksperimen, dan 10 menit untuk latihan mandiri. Jika waktunya sempit, lewati perhitungan rinci dan gunakan keluaran notebook yang tersimpan.
+- Buka §1 Kueri dan token. Pakai 5 menit pertama untuk membahas kebutuhan pembeli dan istilah pencarian.
 
 
 **Sumber**
@@ -115,19 +153,21 @@ Kita pakai 12 judul buatan. Simpan pilihanmu sebelum melihat skor.
 | D05 | Formal Leather Shoes | D11 | Summer Jacket |
 | D06 | Black Leather Sneakers | D12 | Black Formal Trousers |
 
-[Unduh notebook latihan](latihan.ipynb){download="latihan.ipynb"} lalu buka di Jupyter atau [Google Colab](https://colab.research.google.com/){target="_blank" rel="noopener"}.
+Pilih satu ID. Apa yang terjadi saat *dress* diganti *sundress*?
+
+<div class="to-colab">Ke Colab · §1 Kueri dan token</div>
 
 ::: {.notes}
 **Panduan**
 
-- Di Colab, buka File, Upload notebook, lalu pilih latihan.ipynb. Jalankan sel instalasi dan sel katalog dengan Shift + Enter. CPU cukup. Jika internet terbatas, baca hasil tersimpan.
+- Lanjutkan ke praktik §1. Isi ID dan alasan, jalankan pencocokan kata, lalu ubah kolom kata_uji dari “dress” ke “sundress”. Minta peserta membandingkan dua daftar ID.
 - Katalog ini sengaja kecil supaya setiap skor dapat diperiksa sendiri. Kueri berbahasa Inggris mengikuti bahasa model dan contoh riset.
 - Target akhir sesi ini adalah menjalankan dua cara pencarian pada data yang sama, membaca tiga hasil teratas, dan menemukan syarat yang terlewat.
 
 
 **Sumber**
 
-- Notebook latihan, bagian 1. Semua skor pada slide berikutnya berasal dari eksekusi atas katalog latihan ini.
+- Notebook latihan, §0 dan §1. Semua skor pada slide berikutnya berasal dari eksekusi atas katalog latihan ini.
 :::
 
 ## Kata mana yang cocok persis? {#token}
@@ -152,12 +192,12 @@ Kenapa *dress* tidak cocok dengan *sundress*?
 
 - Minta peserta melingkari token yang sama sebelum melihat kolom terakhir. Uji juga “print” dan “printed”.
 - Cara memotong teks di sini mempertahankan “sundress” sebagai satu token. Tokenizer lain bisa memberi hasil berbeda.
-- D04 juga cocok dengan “cotton”. Keempat judul di slide adalah cuplikan dari katalog. Jalankan bagian 2 untuk melihat semua kecocokan.
+- D04 juga cocok dengan “cotton”. Keempat judul di slide adalah cuplikan dari katalog. Tunjukkan lagi hasil pencocokan kata di §1.
 
 
 **Sumber**
 
-- Notebook latihan, bagian 2. Pembersihan mengikuti fungsi bm25_tokenizer dan preprocess_text dari eksperimen ISIBER.
+- Notebook latihan, §1. Pembersihan mengikuti fungsi bm25_tokenizer dan preprocess_text dari eksperimen ISIBER.
 :::
 
 ## Kata langka punya bobot lebih besar {#idf}
@@ -183,7 +223,7 @@ Hanya D02 yang memuat *printed*. Tiga judul memuat *cotton*.
 
 **Sumber**
 
-- Notebook latihan, bagian 3. [Implementasi BM25Okapi](https://github.com/dorianbrown/rank_bm25/blob/master/rank_bm25.py#L78-L121).
+- Notebook latihan, §2. [Implementasi BM25Okapi](https://github.com/dorianbrown/rank_bm25/blob/master/rank_bm25.py#L78-L121).
 :::
 
 ## Berapa nilai pengulangan kata? {#tf}
@@ -210,7 +250,7 @@ Pengali bertambah 0,429 saat kata muncul lagi, lalu hanya 0,238.
 
 **Sumber**
 
-- Notebook latihan, bagian 3, percobaan TF. Parameter mengikuti [rank_bm25](https://github.com/dorianbrown/rank_bm25/blob/master/rank_bm25.py#L78-L121).
+- Notebook latihan, §2, percobaan TF. Parameter mengikuti [rank_bm25](https://github.com/dorianbrown/rank_bm25/blob/master/rank_bm25.py#L78-L121).
 :::
 
 ## Panjang judul juga berpengaruh {#panjang}
@@ -226,17 +266,19 @@ Parameter $b$ mengatur seberapa besar pengaruh panjang judul. Saat $b = 0{,}75$,
 
 Kenapa skornya sama saat $b = 0$?
 
+<div class="to-colab">Ke Colab · §2 Bobot kata</div>
+
 ::: {.notes}
 **Panduan**
 
 - Lihat kolom paling kanan. Saat b bernilai nol, kedua skor sama. Parameter b mengatur pengaruh panjang dokumen.
 - Judul lebih panjang memberi lebih banyak kesempatan untuk mencocokkan kata. BM25 dapat mengoreksi pengaruh itu. Judul panjang tetap bisa menang bila ada lebih banyak token penting yang cocok.
-- Jalankan percobaan b di bagian 3.
+- Pada praktik §2, ubah k1_uji dari 1,5 ke 0,5 dan b_uji dari 0,75 ke 0. Bandingkan masing-masing dengan pengaturan awal.
 
 
 **Sumber**
 
-- Notebook latihan, bagian 3, kueri satu kata “cotton”.
+- Notebook latihan, §2, kueri satu kata “cotton”.
 :::
 
 ## Hitung satu skor BM25 {#hitung}
@@ -261,17 +303,19 @@ $$
 $$
 :::
 
+<div class="to-colab">Ke Colab · §3 Peringkat BM25</div>
+
 ::: {.notes}
 **Panduan**
 
 - Kalau peserta belum terbiasa dengan simbol, mulai dari baris bawah. Kata “summer” dan “dress” tidak menyumbang skor untuk D02.
 - Baca tanda jumlah sebagai perintah untuk menjumlahkan kontribusi semua token kueri. Gunakan k₁ = 1,5 dan b = 0,75.
-- Tunjukkan bagaimana f = 1 dan L sama dengan rata-rata membuat pembilang dan penyebut bernilai 2,5. Peserta cukup bisa menelusuri satu skor.
+- Tunjukkan bagaimana f = 1 dan L sama dengan rata-rata membuat pembilang dan penyebut bernilai 2,5. Saat praktik §3, cocokkan hasil hitung dengan tabel D02. Jalankan grafik dan ubah kueri menjadi “cotton sundress”.
 
 
 **Sumber**
 
-- Julianto dkk., ISIBER 2026, “Sparse Retrieval”. Notebook latihan, bagian 3, baris D02.
+- Julianto dkk., ISIBER 2026, “Sparse Retrieval”. Notebook latihan, §3, baris D02.
 :::
 
 ## Mengapa BM25 memilih atasan? {#hasil-bm25}
@@ -295,12 +339,12 @@ Gaun katun pilihan kita tak masuk tiga besar.
 
 - Minta peserta menutup baris 4 dan 5. Tanyakan apakah memperbaiki urutan tiga baris pertama bisa menghadirkan D01.
 - D11 hanya berisi dua token. “Summer” dan “dress” memiliki IDF yang sama, tetapi judul D11 lebih pendek daripada D03.
-- Di akhir bagian 3, minta peserta menjelaskan dengan kata sendiri mengapa atasan bisa menang. Istilah untuk pendekatan yang mengandalkan kata ini ialah pencarian leksikal, salah satu bentuk sparse retrieval.
+- Di akhir §3, minta peserta menjelaskan dengan kata sendiri mengapa atasan bisa menang. Istilah untuk pendekatan yang mengandalkan kata ini ialah pencarian leksikal, salah satu bentuk sparse retrieval.
 
 
 **Sumber**
 
-- Notebook latihan, bagian 3 dan 6. Kasus gaun mengadaptasi uji “Printed Cotton Summer Dress” dalam riset ISIBER.
+- Notebook latihan, §3 dan §6. Kasus gaun mengadaptasi uji “Printed Cotton Summer Dress” dalam riset ISIBER.
 :::
 
 ## Bagaimana kalau semua katanya berbeda? {#jogging .tanya background-color="#18324a"}
@@ -317,13 +361,13 @@ Berapa token yang cocok?
 **Panduan**
 
 - Beri waktu untuk memeriksa seluruh katalog. “Jogging” dan “footwear” tidak muncul di judul mana pun.
-- Jalankan sel pertama bagian 4. Semua skor BM25 nol. Kalau program tetap mengambil tiga posisi teratas, urutannya hanya memecahkan hasil seri.
+- Simpan jawaban untuk diperiksa saat praktik §4. Semua skor BM25 nol. Kalau program tetap mengambil tiga posisi teratas, urutannya hanya memecahkan hasil seri.
 - Tanyakan apakah pembeli bersedia mengetik ulang kebutuhannya dengan istilah penjual.
 
 
 **Sumber**
 
-- Notebook latihan, bagian 4.
+- Notebook latihan, §4.
 :::
 
 ## SBERT mengubah teks menjadi vektor {#sbert}
@@ -352,14 +396,14 @@ Model *all-MiniLM-L6-v2* menghasilkan 384 angka per teks. Ukuran matriks kita 12
 
 - SBERT singkatan dari Sentence-BERT. Di sini kita memakai cara kerja SBERT dengan model MiniLM dari pustaka Sentence Transformers, sama seperti tahap pencarian semantik ISIBER.
 - Dua teks melewati encoder yang sama secara terpisah. Model belajar dari pasangan teks sehingga ungkapan yang berbeda bisa berdekatan. Kemiripan itu tetap perlu diuji.
-- Tunjukkan bentuk matriks di bagian 4. Setiap baris mewakili satu judul. Jangan memberi arti khusus pada satu dari 384 angka tanpa bukti.
+- Tunjukkan bentuk matriks di §4. Setiap baris mewakili satu judul. Jangan memberi arti khusus pada satu dari 384 angka tanpa bukti.
 - Pemeringkatan ini disebut dense retrieval. Kita membuat vektor judul lagi jika model, judul, atau cara menyiapkan teks berubah.
 
 
 **Sumber**
 
 - Reimers dan Gurevych, [Sentence-BERT](https://aclanthology.org/D19-1410/), 2019.
-- [Kartu model all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). Notebook latihan, bagian 4.
+- [Kartu model all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). Notebook latihan, §4.
 :::
 
 ## Dari potongan kata ke satu vektor {#potongan}
@@ -379,18 +423,20 @@ MiniLM menghitung vektor tiap token dengan memperhatikan konteksnya. Kita ambil 
 Hasilnya satu vektor untuk seluruh judul. Tanda ## menunjukkan lanjutan kata.
 :::
 
+<div class="to-colab">Ke Colab · §4 Vektor teks</div>
+
 ::: {.notes}
 **Panduan**
 
-- Bandingkan token D01 di bagian 2 dan 4. “Sundress” terpecah di MiniLM, tetapi “dress” masih belum muncul sebagai satu token. Pemotongan saja belum menjelaskan kemiripan makna.
+- Bandingkan token D01 di §1 dan §4. “Sundress” terpecah di MiniLM, tetapi “dress” masih belum muncul sebagai satu token. Pemotongan saja belum menjelaskan kemiripan makna.
 - Saat pelatihan, model belajar mendekatkan representasi pasangan teks yang berkaitan. Pada latihan kita, model sudah terlatih. Kita hanya menggunakannya untuk menghitung vektor.
 - Tabel hanya memuat potongan teks. Model juga menambahkan penanda awal dan akhir. Mean pooling merata-ratakan representasi token selain padding. Normalisasi menjaga panjang vektor akhir sama dengan satu.
-- Tunjukkan enam angka pertama di notebook. Setiap posisi vektor merangkum sebagian informasi dari seluruh teks.
+- Jalankan sel-sel di §4. Ubah teks_uji dari “jogging footwear” menjadi “floral print cotton sundress”. Bandingkan jumlah token dan ukuran vektornya. Tunjukkan enam angka pertama di notebook. Setiap posisi vektor merangkum sebagian informasi dari seluruh teks.
 
 
 **Sumber**
 
-- Notebook latihan, bagian 4. [Konfigurasi dan pelatihan MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
+- Notebook latihan, §4. [Konfigurasi dan pelatihan MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2).
 :::
 
 ## Seberapa searah dua vektor? {#cosine}
@@ -410,47 +456,20 @@ $$
 
 Pasangan pertama searah walaupun panjangnya berbeda. Pasangan kedua saling tegak lurus.
 
+<div class="to-colab">Ke Colab · §5 Cosine similarity</div>
+
 ::: {.notes}
 **Panduan**
 
 - Gambar dua panah dari titik asal di kertas. Vektor (6, 8) dua kali lebih panjang dari (3, 4), tetapi arahnya sama.
 - Titik di pembilang berarti kalikan angka yang seposisi lalu jumlahkan. Panjang vektor (3, 4) adalah akar dari 9 + 16. Penyebut menetralkan perbedaan panjang.
 - Nilai cosine untuk dua vektor bukan nol berkisar dari −1 sampai 1. Angka ini bukan peluang produk relevan. Pada 384 dimensi prinsipnya tetap sama.
-- Jalankan contoh dua dimensi di bagian 5.
+- Saat praktik §5, ubah pengali panah biru dari 2 ke 3 dan minta peserta menjelaskan mengapa cosine tetap sama. Lanjutkan ke skor_semantik. Fungsi itu membandingkan vektor kueri dengan 12 vektor judul sekaligus.
 
 
 **Sumber**
 
-- Notebook latihan, bagian 5. Julianto dkk., ISIBER 2026, “Dense Semantic Retrieval”.
-:::
-
-## Coba satu kueri dengan kedua metode {#praktik}
-
-Gunakan variabel dari notebook bagian 1 sampai 5.
-
-~~~python
-kueri_baru = "jogging footwear"
-
-skor_kata = bm25.get_scores(token(kueri_baru))
-
-v = model.encode(bersihkan(kueri_baru))
-skor_makna = util.cos_sim(v, vektor_judul)[0].numpy()
-~~~
-
-Setiap metode memberi satu skor per judul. Bandingkan **urutan produknya** karena skor BM25 dan cosine punya skala berbeda.
-
-::: {.notes}
-**Panduan**
-
-- Tunjukkan bahwa baris skor_kata menghitung skor token. Dua baris terakhir membuat satu embedding dan menghitung kemiripannya dengan 12 vektor judul.
-- Hasil util.cos_sim berbentuk satu baris untuk satu kueri dan 12 kolom untuk 12 judul. Indeks 0 mengambil baris itu.
-- Ajak peserta menemukan skor terbesar di antara 12 angka, kemudian cocokkan posisinya dengan ID produk. Lanjutkan ke fungsi bandingkan pada bagian 6 untuk melihat nama produknya.
-- Jangan membandingkan skor mentah BM25 dengan skor cosine karena satuannya berbeda.
-
-
-**Sumber**
-
-- Notebook latihan, bagian 2 sampai 6. [Pencarian semantik dengan Sentence Transformers](https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html).
+- Notebook latihan, §5. Julianto dkk., ISIBER 2026, “Dense Semantic Retrieval”. [Pencarian semantik dengan Sentence Transformers](https://sbert.net/examples/sentence_transformer/applications/semantic-search/README.html).
 :::
 
 ## SBERT menemukan sepatu lari {#hasil-jogging}
@@ -479,7 +498,7 @@ Judul mana yang menyebutkan kegunaan sepatu secara jelas?
 
 **Sumber**
 
-- Notebook latihan, bagian 4 sampai 6, kueri “jogging footwear”.
+- Notebook latihan, §4 dan §5, kueri “jogging footwear”.
 :::
 
 ## Di posisi mana gaun pilihanmu muncul? {#dua-ranking}
@@ -496,19 +515,21 @@ Printed Cotton Summer Dress
 | 4 | White Cotton Shirt | Summer Jacket |
 | 5 | **Floral Print Cotton Sundress** | White Cotton Shirt |
 
-Kalau SBERT hanya mengurutkan ulang tiga hasil teratas BM25, apakah D01 masih bisa masuk?
+Kalau SBERT hanya mengurutkan ulang tiga hasil pertama BM25, apakah D01 bisa masuk? Coba naikkan jumlah kandidat ke lima.
+
+<div class="to-colab">Ke Colab · §6 Batas top-k</div>
 
 ::: {.notes}
 **Panduan**
 
 - Tutupi dua baris bawah. D01 tidak ada lagi di sisi BM25. Mengubah urutan tiga kandidat yang tersisa tidak bisa mengembalikan D01.
 - Dalam latihan ini SBERT memeriksa seluruh katalog secara terpisah. Itulah sebabnya D01 dapat muncul lagi.
-- Gunakan contoh ini untuk membedakan mencari kandidat dan mengurutkan ulang kandidat. Simpan teknik menggabungkan kedua daftar untuk pertemuan berikutnya.
+- Pada §6, jalankan dua sel pertama. Ubah jumlah kandidat BM25 dari 3 ke 5, dengan jumlah hasil yang ditampilkan tetap 3. Gunakan contoh ini untuk membedakan pencarian dan pemeringkatan ulang. Simpan teknik menggabungkan kedua daftar untuk pertemuan berikutnya.
 
 
 **Sumber**
 
-- Notebook latihan, bagian 6, pemanggilan bandingkan dengan k = 5.
+- Notebook latihan, §6, pemanggilan bandingkan dengan k = 5.
 :::
 
 ## Hapus satu kata {#hapus .tanya background-color="#18324a"}
@@ -519,7 +540,9 @@ Printed Cotton Dress
 
 Kita hapus kata *summer*. Apakah gaun D01 masih di posisi pertama SBERT?
 
-Coba jalankan bagian 7.
+Uji kuerinya di sel terakhir §6.
+
+<div class="to-colab">Ke Colab · §6 Batas top-k</div>
 
 ::: {.notes}
 **Panduan**
@@ -530,7 +553,7 @@ Coba jalankan bagian 7.
 
 **Sumber**
 
-- Notebook latihan, bagian 7, percobaan menghapus satu token.
+- Notebook latihan, §6, percobaan menghapus satu token.
 :::
 
 ## Tanpa *summer*, SBERT memilih atasan {#tanpa-summer}
@@ -556,7 +579,7 @@ BM25 tetap memilih D02. Sekarang kedua metode menaruh atasan di posisi pertama m
 
 **Sumber**
 
-- Notebook latihan, bagian 6 dan 7, perbandingan skor D01 dan D02.
+- Notebook latihan, §6, perbandingan skor D01 dan D02.
 :::
 
 ## Saat kueri persis sama dengan judul {#formal}
@@ -583,7 +606,7 @@ Kedua metode menemukan D05. Kalau pembeli butuh sepatu untuk acara resmi, apakah
 
 **Sumber**
 
-- Julianto dkk., ISIBER 2026, “Robustness and Error Analysis”. Notebook latihan, bagian 6, kueri “Formal Leather Shoes”.
+- Julianto dkk., ISIBER 2026, “Robustness and Error Analysis”. Notebook latihan, §7, kueri “Formal Leather Shoes”.
 :::
 
 ## Produk mana yang harus gugur? {#tanpa-kulit .tanya background-color="#18324a"}
@@ -596,16 +619,18 @@ Pembeli ingin sepatu formal tanpa kulit.
 
 Mana yang jelas melanggar syarat? Mana yang bahannya belum kita ketahui?
 
+<div class="to-colab">Ke Colab · §7 Relevansi hasil</div>
+
 ::: {.notes}
 **Panduan**
 
 - Kembali ke tiga judul sepatu D05, D06, dan D07. D05 serta D06 menyebut “leather”. D07 hanya menyebut “running shoes”.
-- Minta peserta menetapkan jawaban sebelum menjalankan bagian 7. Belum ada judul yang membuktikan sepatu itu formal sekaligus bebas kulit.
+- Minta peserta menetapkan jawaban sebelum menjalankan §7. Belum ada judul yang membuktikan sepatu itu formal sekaligus bebas kulit.
 
 
 **Sumber**
 
-- Notebook latihan, bagian 7, kueri tambahan tentang bahan.
+- Notebook latihan, §7, kueri tambahan tentang bahan.
 :::
 
 ## Dua metode memilih sepatu kulit {#syarat}
@@ -637,7 +662,7 @@ Untuk memastikan syarat pembeli, kita perlu data bahan. Judul yang tidak menyebu
 
 **Sumber**
 
-- Notebook latihan, bagian 6 dan 7, kueri “Formal Leather Shoes” dan “formal shoes without leather”.
+- Notebook latihan, §7, kueri “Formal Leather Shoes” dan “formal shoes without leather”.
 :::
 
 ## Giliranmu mencari sepatu formal {#latihan}
@@ -649,20 +674,22 @@ dress shoes
 Dalam bahasa Inggris, *dress shoes* berarti sepatu formal.
 
 1. Pilih satu judul yang seharusnya muncul paling atas.
-2. Jalankan bagian 8. Catat peringkatnya di kedua metode.
-3. Tulis ulang kuerinya. Jelaskan satu perubahan posisi.
+2. Di §7, bandingkan dua kueri untuk target yang sama.
+3. Lengkapi laporan. Jelaskan satu perubahan posisi.
+
+<div class="to-colab">Ke Colab · §7 Relevansi hasil</div>
 
 ::: {.notes}
 **Panduan**
 
-- Beri peserta waktu untuk menulis dua baris pertanyaan dan hasil. Contoh alternatif ialah “office footwear”. Biarkan ia memilih sendiri dulu.
+- Gunakan dua formulir terakhir di §7. Pilih ID target, ubah kueri kedua, jalankan perbandingan dan isi alasan di laporan. Minta peserta menjelaskan posisi produk kepada pembeli.
 - Jika tidak ada hasil leksikal, minta peserta menulis “tidak ada kecocokan”. Jangan memaksakan posisi dari nilai yang semuanya sama.
 - Evaluasi apakah peserta dapat memberi alasan dari token, menjelaskan fungsi vektor, dan memeriksa kembali relevansi terhadap kebutuhan awal.
 
 
 **Sumber**
 
-- Notebook latihan, bagian 8.
+- Notebook latihan, §7.
 :::
 
 ## Kata *dress* membawa gaun ke posisi pertama {#jawaban}
@@ -682,12 +709,12 @@ SBERT menempatkan D05 di urutan pertama untuk frasa *dress shoes*.
 
 - Bandingkan skor BM25 D03 sebesar 2,0369 dan D05 sebesar 1,4351. Panjang keduanya tiga token, jadi perbedaannya berasal dari IDF.
 - D07 memiliki dua token dan melampaui D05 pada BM25. Minta peserta mengaitkannya dengan percobaan b.
-- Kalau peserta mengusulkan mengubah kueri menjadi “formal shoes”, minta ia menjalankan usulan itu dan membaca urutannya.
+- Saat kueri berubah dari “dress shoes” menjadi “formal shoes”, D05 naik dari posisi ketiga ke pertama di BM25. SBERT tetap menaruhnya di posisi pertama.
 
 
 **Sumber**
 
-- Notebook latihan, bagian 8, kueri “dress shoes”.
+- Notebook latihan, §7, kueri “dress shoes”.
 :::
 
 ## Kandidat mana yang perlu kita simpan? {#lanjut}
@@ -696,7 +723,7 @@ Pembeli mencari gaun katun. D01 ada di posisi kelima BM25 dan posisi pertama SBE
 
 **Bagaimana kita mempertahankan D01** jika toko hanya akan menampilkan tiga produk?
 
-Bawa satu kueri buatanmu. Catat ID produk yang perlu masuk, produk yang harus gugur, dan informasi yang masih kurang.
+Bawa laporan dari §7. Tunjukkan produk yang perlu masuk, produk yang harus gugur, dan informasi yang masih kurang.
 
 ::: {.notes}
 **Panduan**
@@ -708,5 +735,5 @@ Bawa satu kueri buatanmu. Catat ID produk yang perlu masuk, produk yang harus gu
 
 **Sumber**
 
-- Notebook latihan, bagian 6 sampai 8. Perluasan dari pencarian ke pemeringkatan ulang mengacu pada rancangan ISIBER. Neo4j adalah usulan latihan lanjutan.
+- Notebook latihan, §6 dan §7. Perluasan dari pencarian ke pemeringkatan ulang mengacu pada rancangan ISIBER. Neo4j adalah usulan latihan lanjutan.
 :::
